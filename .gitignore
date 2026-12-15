@@ -145,3 +145,6 @@ crashlytics-build.properties
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
 .git-backup/
+
+/[Aa]ssets/StreamingAssets/UnityServicesProjectConfiguration.json
+/[Aa]ssets/StreamingAssets/UnityServicesProjectConfiguration.json.meta

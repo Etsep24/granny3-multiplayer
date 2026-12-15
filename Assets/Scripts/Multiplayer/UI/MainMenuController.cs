@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -21,6 +22,7 @@ namespace Granny3.Multiplayer.UI
 
         private void Awake()
         {
+            EnsureEventSystem();
             BuildUI();
             if (lobbyUI == null)
                 lobbyUI = FindFirstObjectByType<LobbyUIController>();
@@ -31,6 +33,16 @@ namespace Granny3.Multiplayer.UI
             }
             lobbyUI.SetMainMenu(this);
             lobbyUI.Hide();
+        }
+
+        private void EnsureEventSystem()
+        {
+            if (FindFirstObjectByType<EventSystem>() == null)
+            {
+                GameObject esObj = new GameObject("EventSystem");
+                esObj.AddComponent<EventSystem>();
+                esObj.AddComponent<StandaloneInputModule>();
+            }
         }
 
         private void Start()
