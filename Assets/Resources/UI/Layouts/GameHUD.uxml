@@ -1,0 +1,188 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="project://database/Assets/Resources/UI/Styles/Common.uss" />
+    <Style src="project://database/Assets/Resources/UI/Styles/GameHUD.uss" />
+
+    <ui:VisualElement name="HudRoot" class="root-fullscreen" picking-mode="Ignore">
+        <!-- BloodScreens -->
+        <ui:VisualElement name="BloodScreens" class="hud-layer" picking-mode="Ignore">
+            <ui:VisualElement name="BloodScreen" class="fullscreen-img" style="background-image: url('project://database/Assets/Sprite/BloodTexture3.asset'); -unity-background-image-tint-color: rgba(255, 0, 0, 0);" picking-mode="Ignore" />
+            <ui:VisualElement name="BloodScreenSlendrina" class="fullscreen-img" style="background-image: url('project://database/Assets/Sprite/BloodBorder3.asset'); -unity-background-image-tint-color: rgba(255, 0, 0, 0);" picking-mode="Ignore" />
+            <ui:VisualElement name="TVScreenSlender" class="fullscreen-img hidden" style="background-image: url('project://database/Assets/Sprite/ScreenGrain.asset'); -unity-background-image-tint-color: rgba(188, 203, 207, 1);" picking-mode="Ignore" />
+            <ui:VisualElement name="BloodScreenBiten" class="fullscreen-img hidden" style="background-image: url('project://database/Assets/Sprite/BloodScreenNY3.asset'); -unity-background-image-tint-color: rgb(255, 0, 0);" picking-mode="Ignore" />
+            <ui:VisualElement name="BloodScreenDay4" class="fullscreen-img hidden" style="background-image: url('project://database/Assets/Sprite/BloodScreenDay4_2.asset'); rotate: 180deg;" picking-mode="Ignore" />
+            <ui:VisualElement name="BloodScreenPlayerHit" class="fullscreen-img hidden" style="background-image: url('project://database/Assets/Sprite/BloodTexturePlayerHit2.asset'); -unity-background-image-tint-color: rgb(176, 12, 12);" picking-mode="Ignore">
+                <ui:VisualElement class="fullscreen-img" style="background-image: url('project://database/Assets/Sprite/BloodTexturePlayerHitDetailed.asset');" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- MainUIElements -->
+        <ui:VisualElement name="MainUIElements" class="hud-layer hidden" picking-mode="Ignore">
+            <ui:Label name="TimerGame" text="00:00.000" class="osp-label timer-label hidden" picking-mode="Ignore" />
+            <ui:VisualElement name="Crosshair" class="crosshair-dot" picking-mode="Ignore" />
+            <ui:VisualElement name="DoorHighlight" class="reticle-ring hidden" picking-mode="Ignore" />
+            <ui:VisualElement name="OthersHighlight" class="reticle-ring hidden" picking-mode="Ignore" />
+            <ui:VisualElement name="ClimbHighlight" class="reticle-ring hidden" style="width: 140px; height: 140px; margin-left: -70px; margin-top: -70px;" picking-mode="Ignore" />
+
+            <ui:Label name="DropObjectAction" text="(Space) to drop" class="osp-label drop-hint hidden" picking-mode="Ignore" />
+
+            <!-- Lockpick UI -->
+            <ui:VisualElement name="LockPickPresenceUI" class="hidden" style="position: absolute; left: 50%; top: 34px; width: 120px; height: 120px; margin-left: 305px; background-image: url('project://database/Assets/Sprite/LockpickButtonNY.asset'); -unity-background-scale-mode: scale-to-fit;" picking-mode="Ignore" />
+            <ui:VisualElement name="HoldEPickLockPickHint" class="hidden" style="position: absolute; left: 50%; top: 380px; width: 686px; height: 48px; margin-left: -343px; background-image: url('project://database/Assets/Sprite/HoldToPickLock.asset'); -unity-background-scale-mode: scale-to-fit;" picking-mode="Ignore" />
+            <ui:VisualElement name="LockPickRelated" class="hidden" style="position: absolute; left: 50%; bottom: 45px; width: 112px; height: 160px; margin-left: -56px; align-items: center;" picking-mode="Ignore">
+                <ui:VisualElement style="width: 48px; height: 48px; background-image: url('project://database/Assets/Sprite/Hold_E.asset'); -unity-background-scale-mode: scale-to-fit; margin-bottom: 6px;" />
+                <ui:VisualElement style="width: 106px; height: 106px; background-image: url('project://database/Assets/Sprite/LockpickButtonActiveNY.asset'); -unity-background-scale-mode: scale-to-fit; align-items: center; justify-content: center;">
+                    <ui:VisualElement style="width: 100px; height: 100px; background-image: url('project://database/Assets/Sprite/LockpickButtonNY.asset'); -unity-background-scale-mode: scale-to-fit;" />
+                    <ui:VisualElement name="LockpickMeterBarBG" style="position: absolute; left: 12px; right: 12px; bottom: 8px; height: 14px; background-color: rgba(0,0,0,0.65);">
+                        <ui:VisualElement name="LockpickMeterFill" style="width: 0%; height: 100%; background-color: rgb(255, 220, 40);" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- BearTrap Removal -->
+            <ui:VisualElement name="RemoveBeartrapAction" class="hidden" style="position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin-left: -80px; margin-top: -110px; background-image: url('project://database/Assets/Sprite/RemoveBeartrapText.asset'); -unity-background-scale-mode: scale-to-fit; justify-content: flex-end; align-items: center;" picking-mode="Ignore">
+                <ui:VisualElement style="width: 120px; height: 14px; background-color: rgba(0,0,0,0.6); margin-bottom: 14px;">
+                    <ui:VisualElement name="BearTrapHealthFill" style="width: 0%; height: 100%; background-color: rgb(255, 0, 0);" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Ammo & Stones -->
+            <ui:VisualElement name="AmmoUI" class="ammo-container hidden" picking-mode="Ignore">
+                <ui:VisualElement name="Ammo1" class="ammo-icon hidden" />
+                <ui:VisualElement name="Ammo2" class="ammo-icon hidden" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="StoneUI" class="stone-container" picking-mode="Ignore">
+                <ui:VisualElement name="Stone1" class="stone-icon hidden" />
+                <ui:VisualElement name="Stone2" class="stone-icon hidden" />
+                <ui:VisualElement name="Stone3" class="stone-icon hidden" />
+            </ui:VisualElement>
+
+            <!-- Subway Paper & Ticket -->
+            <ui:VisualElement name="PaperNumberRegister" class="hidden" style="position: absolute; left: 135px; top: 62px; width: 180px; height: 105px; background-image: url('project://database/Assets/Sprite/TCom_PaperBurnt0027_10_masked_S.asset'); -unity-background-scale-mode: stretch-to-fill; align-items: center; justify-content: center;" picking-mode="Ignore">
+                <ui:Label name="PaperNumberText" text="1510" class="osp-label" style="color: rgb(0, 0, 0); font-size: 26px;" />
+            </ui:VisualElement>
+            <ui:VisualElement name="TicketUI" class="hidden" style="position: absolute; left: 50%; top: 56px; width: 43px; height: 100px; margin-left: -525px; background-image: url('project://database/Assets/Sprite/TicketPic.asset'); -unity-background-scale-mode: scale-to-fit;" picking-mode="Ignore" />
+            <ui:VisualElement name="TicketUIIntense" class="hidden" style="position: absolute; left: 50%; top: 56px; width: 43px; height: 100px; margin-left: -525px; background-image: url('project://database/Assets/Sprite/TicketPicIntense.asset'); -unity-background-scale-mode: scale-to-fit;" picking-mode="Ignore" />
+
+            <!-- Weapon Hints -->
+            <ui:Label name="ShootGun" text="(LMB) = Shoot" class="osp-label weapon-action-hint hidden" picking-mode="Ignore" />
+            <ui:Label name="ShootSlingshot" text="(LMB) = Shoot" class="osp-label weapon-action-hint hidden" picking-mode="Ignore" />
+            <ui:Label name="BatonUse" text="(LMB) = Attack" class="osp-label weapon-action-hint hidden" picking-mode="Ignore" />
+            <ui:Label name="ThrowDynamite" text="(LMB) = Throw" class="osp-label weapon-action-hint hidden" picking-mode="Ignore" />
+            <ui:Label name="BlastBook" text="(LMB) = Target" class="osp-label weapon-action-hint hidden" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- UI-Texts -->
+        <ui:VisualElement name="UITexts" class="hud-layer" picking-mode="Ignore">
+            <ui:Label name="GrannyGoneManage" text="" class="osp-label gone-text-granny hidden" picking-mode="Ignore" />
+            <ui:Label name="GrandpaGoneManage" text="" class="osp-label gone-text-grandpa hidden" picking-mode="Ignore" />
+            <ui:Label name="TextItemHighlight" text="" class="osp-label item-highlight-text hidden" picking-mode="Ignore" />
+            <ui:Label name="TextNeedToDoWhatever" text="" class="osp-label need-hint-text hidden" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- HideSpotsUI -->
+        <ui:VisualElement name="HideSpotsUI" class="hud-layer" picking-mode="Ignore">
+            <ui:Button name="BedActionButton" class="hidden" style="position: absolute; right: 42px; top: 42px; width: 220px; height: 178px; background-image: url('project://database/Assets/Sprite/BedButtonBedHide2.asset'); -unity-background-scale-mode: scale-to-fit; background-color: rgba(0,0,0,0); border-width: 0;" />
+        </ui:VisualElement>
+
+        <!-- BlackScreens & Day/End Banners -->
+        <ui:VisualElement name="BlackScreens" class="hud-layer" picking-mode="Ignore">
+            <ui:VisualElement name="BlackScreenStart" class="fullscreen-img" style="background-color: rgb(0, 0, 0);" picking-mode="Ignore" />
+            <ui:VisualElement name="DaysUITexts" class="hud-layer" picking-mode="Ignore">
+                <ui:VisualElement name="DayBanner" class="day-banner hidden" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="BlackScreenEnd" class="fullscreen-img hidden" style="background-color: rgb(0, 0, 0);" picking-mode="Ignore" />
+            <ui:VisualElement name="BloodScreenEnd" class="fullscreen-img hidden" style="background-image: url('project://database/Assets/Sprite/BloodScreenNY3.asset'); -unity-background-image-tint-color: rgba(255, 0, 7, 0.72);" picking-mode="Ignore" />
+            <ui:VisualElement name="GameOverText" class="hidden" style="position: absolute; left: 50%; top: 50%; width: 360px; height: 106px; margin-left: -180px; margin-top: -53px; background-image: url('project://database/Assets/Sprite/GameOverText 1.asset'); -unity-background-scale-mode: scale-to-fit;" picking-mode="Ignore" />
+            <ui:VisualElement name="TheEndText" class="hidden" style="position: absolute; left: 50%; top: 50%; width: 397px; height: 107px; margin-left: -198px; margin-top: -53px; background-image: url('project://database/Assets/Sprite/TheEndText.asset'); -unity-background-scale-mode: scale-to-fit;" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- SettingsOpened (Pause Menu) -->
+        <ui:VisualElement name="SettingsOpened" class="hud-layer hidden" style="background-color: rgba(0, 0, 0, 0.35);">
+            <ui:VisualElement name="BGShowStats" class="osp-panel-bg pause-panel-stats">
+                <ui:Label text="Game Info" class="osp-label" style="font-size: 40px; margin-bottom: 22px;" />
+                <ui:Label name="Difficulty_Status" text="Difficulty : Normal" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" />
+                <ui:Label name="Status_Granny" text="Granny : On" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" />
+                <ui:Label name="Status_Grandpa" text="Grandpa : On (Shotgun)" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" />
+                <ui:Label name="Status_Slendrina" text="Slendrina : On" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" />
+                <ui:Label name="Status_SeedSystem" text="Preset : One" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" />
+                <ui:Label name="Status_Extras" text="Extras : Off" class="osp-label" style="font-size: 24px; -unity-text-align: middle-left;" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="PauseCenterPanel" class="osp-panel-bg pause-panel-main">
+                <ui:Label text="Options" class="osp-label" style="font-size: 48px; margin-bottom: 14px;" />
+                <ui:Label text="B = Skip Waking up Animation&#10;V = Game Information" class="osp-label" style="font-size: 14px; color: rgb(144, 144, 144); position: absolute; left: 22px; top: 34px; -unity-text-align: upper-left; white-space: normal;" />
+
+                <ui:Toggle name="PauseMusicT" label="Music" value="true" class="osp-toggle" style="margin-bottom: 16px;" />
+
+                <ui:Label text="Sensitivity" class="osp-label" style="font-size: 26px; margin-bottom: 4px;" />
+                <ui:Slider name="PauseSensitivity" low-value="0.1" high-value="8" value="2" class="osp-slider" style="width: 220px; margin-bottom: 16px;" />
+
+                <ui:Label text="Volume" class="osp-label" style="font-size: 26px; margin-bottom: 4px;" />
+                <ui:Slider name="PauseVolume" low-value="0" high-value="1" value="0.8" class="osp-slider" style="width: 220px; margin-bottom: 14px;" />
+
+                <ui:VisualElement class="pause-line" />
+                <ui:Button name="PauseRebindB" text="Rebind Keys" class="osp-text-btn" style="font-size: 30px; color: rgb(255, 235, 0); margin: 10px 0;" />
+                <ui:VisualElement class="pause-line" />
+
+                <ui:Button name="PauseResumeB" text="Resume" class="osp-text-btn" style="font-size: 34px; margin: 12px 0;" />
+                <ui:Button name="PauseRestartB" text="Restart Run" class="osp-text-btn" style="font-size: 34px; margin: 12px 0;" />
+                <ui:Button name="PauseQuitB" text="Quit Game" class="osp-text-btn" style="font-size: 34px; margin: 12px 0;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Standalone Game Info Overlay (toggled with V) -->
+        <ui:VisualElement name="GameInfoOverlay" class="hud-layer hidden" picking-mode="Ignore">
+            <ui:VisualElement name="StandaloneStatsBox" class="osp-panel-bg pause-panel-stats" style="left: 40px;" picking-mode="Ignore">
+                <ui:Label text="Game Info" class="osp-label" style="font-size: 40px; margin-bottom: 22px;" picking-mode="Ignore" />
+                <ui:Label name="V_Difficulty_Status" text="Difficulty : Normal" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" picking-mode="Ignore" />
+                <ui:Label name="V_Status_Granny" text="Granny : On" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" picking-mode="Ignore" />
+                <ui:Label name="V_Status_Grandpa" text="Grandpa : On (Shotgun)" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" picking-mode="Ignore" />
+                <ui:Label name="V_Status_Slendrina" text="Slendrina : On" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" picking-mode="Ignore" />
+                <ui:Label name="V_Status_SeedSystem" text="Preset : One" class="osp-label" style="font-size: 24px; margin-bottom: 10px; -unity-text-align: middle-left;" picking-mode="Ignore" />
+                <ui:Label name="V_Status_Extras" text="Extras : Off" class="osp-label" style="font-size: 24px; -unity-text-align: middle-left;" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- KeyBindManagement -->
+        <ui:VisualElement name="KeyBindManagement" class="hud-layer hidden" style="background-color: rgba(0, 0, 0, 0.35);">
+            <ui:VisualElement class="osp-panel-bg keybind-panel">
+                <ui:Label text="Keybind Management" class="osp-label" style="font-size: 38px; margin-bottom: 24px;" />
+
+                <ui:VisualElement style="flex-direction: row; align-items: center; justify-content: space-between; width: 410px; margin-bottom: 14px;">
+                    <ui:Button name="KBArrowBack" text="&lt;" class="arrow-btn" style="width: 56px; height: 56px; font-size: 36px;" />
+                    <ui:Label name="KBActionTitle" text="Primary Interaction" class="osp-label" style="font-size: 30px;" />
+                    <ui:Button name="KBArrowNext" text="&gt;" class="arrow-btn" style="width: 56px; height: 56px; font-size: 36px;" />
+                </ui:VisualElement>
+
+                <ui:VisualElement style="width: 240px; height: 7px; background-color: rgb(255, 220, 0); margin-bottom: 26px;" />
+                <ui:Label text="KEY CODE" class="osp-label" style="font-size: 36px; margin-bottom: 14px;" />
+                <ui:Button name="KBRebindButton" text="E" class="osp-text-btn" style="font-size: 40px; color: rgb(255, 0, 0); margin-bottom: 26px;" />
+                <ui:Label name="KBSaveEnterText" text="(ENTER) to save!" class="osp-label hidden" style="font-size: 30px; color: rgb(150, 150, 150); margin-bottom: 26px;" />
+                <ui:Button name="KBBackB" text="Back" class="osp-text-btn" style="font-size: 38px; position: absolute; bottom: 38px;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- AreYouSureUI (Quit) -->
+        <ui:VisualElement name="AreYouSureUI" class="hud-layer hidden" style="background-color: rgba(0, 0, 0, 0.45);">
+            <ui:VisualElement class="osp-panel-bg confirm-modal">
+                <ui:Label text="Are you sure you want to quit?" class="osp-label" style="font-size: 38px; margin-bottom: 48px;" />
+                <ui:VisualElement style="flex-direction: row; width: 380px; justify-content: space-between;">
+                    <ui:Button name="QuitYesB" text="Yes" class="osp-text-btn" style="font-size: 42px; width: 140px;" />
+                    <ui:Button name="QuitNoB" text="No" class="osp-text-btn" style="font-size: 42px; width: 140px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- AreYouSureUIRES (Restart) -->
+        <ui:VisualElement name="AreYouSureUIRES" class="hud-layer hidden" style="background-color: rgba(0, 0, 0, 0.45);">
+            <ui:VisualElement class="osp-panel-bg confirm-modal">
+                <ui:Label text="Are you sure you want to restart the progress?" class="osp-label" style="font-size: 36px; margin-bottom: 48px;" />
+                <ui:VisualElement style="flex-direction: row; width: 380px; justify-content: space-between;">
+                    <ui:Button name="RestartYesB" text="Yes" class="osp-text-btn" style="font-size: 42px; width: 140px;" />
+                    <ui:Button name="RestartNoB" text="No" class="osp-text-btn" style="font-size: 42px; width: 140px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,97 @@
+name: Build and Release in IL2CPP
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Build for ${{ matrix.targetPlatform }}
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - targetPlatform: StandaloneWindows64
+            os: windows-latest
+          - targetPlatform: StandaloneOSX
+            os: macos-latest
+          - targetPlatform: StandaloneLinux64
+            os: ubuntu-latest
+          - targetPlatform: Android
+            os: ubuntu-latest
+          - targetPlatform: iOS
+            os: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Unity (Windows & macOS runners)
+        if: matrix.os != 'ubuntu-latest'
+        uses: game-ci/unity-setup@v1
+        with:
+          unity-version: 6000.3.30f1
+          modules: >-
+            ${{
+              matrix.targetPlatform == 'StandaloneWindows64' && 'windows-il2cpp' ||
+              matrix.targetPlatform == 'StandaloneOSX' && 'mac-il2cpp' ||
+              'ios'
+            }}
+
+      - name: Build Unity Project
+        id: build
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.3.30f1
+          targetPlatform: ${{ matrix.targetPlatform }}
+          androidExportType: androidPackage
+
+      - name: Compile Unsigned iOS .ipa
+        if: matrix.targetPlatform == 'iOS'
+        run: |
+          cd build/iOS
+          xcodebuild -project Unity-iPhone.xcodeproj \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r ../../iOS.ipa Payload
+
+      - name: Package Desktop Builds
+        if: matrix.targetPlatform != 'Android' && matrix.targetPlatform != 'iOS'
+        shell: bash
+        run: |
+          cd build/${{ matrix.targetPlatform }}
+          zip -r ../../${{ matrix.targetPlatform }}.zip .
+
+      - name: Prepare Android APK
+        if: matrix.targetPlatform == 'Android'
+        run: |
+          cp build/Android/*.apk ./Android.apk
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            evolved.win.x86_64.zip
+            evolved.mac.arm64.zip
+            evolved.linux.x86_64.zip
+            evolved.android.arm64.apk
+            evolved.ios.arm64.ipa
+          fail_on_unmatched_files: false
+          

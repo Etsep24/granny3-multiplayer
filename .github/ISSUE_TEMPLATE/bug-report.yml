@@ -1,0 +1,80 @@
+name: "🐛 BUG REPORT"
+description: "Thanks for submitting a bug report, this helps us to improve our mods!"
+title: "[Bug]: "
+labels:
+  - "bug"
+
+body:
+  - type: "dropdown"
+    id: "feature-selection"
+    attributes:
+      label: "Feature:"
+      options:
+        - "Graphical"
+        - "Lighting"
+        - "Unintentional Game Design"
+        - "Missing Content"
+        - "Animation"
+        - "Scripts"
+        - "Player Input"
+        - "Version Control"
+        - "Else"
+    validations:
+      required: true
+
+  - type: "dropdown"
+    id: "operating-system"
+    attributes:
+      label: "Operating System:"
+      options:
+        - "Universal"
+        - "Android/iOS"
+        - "Windows/Linux/Mac"
+    validations:
+      required: true
+
+  - type: "textarea"
+    id: "bug-description"
+    attributes:
+      label: "Bug Description:"
+      placeholder: "Describe what went wrong..."
+    validations:
+      required: true
+
+  - type: "textarea"
+    id: "steps-to-rediscover"
+    attributes:
+      label: "Steps to Rediscover Glitch:"
+      placeholder: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: false
+
+  - type: "input"
+    id: "game-version"
+    attributes:
+      label: "Game Version:"
+      placeholder: "e.g., 1.0.4"
+    validations:
+      required: true
+      regex: "^[0-9.]+$"
+
+  - type: "checkboxes"
+    id: "configuration-checks"
+    attributes:
+      label: "Additional Information"
+      options:
+        - label: "I'm on the Latest Version"
+          required: false
+        - label: "Debug Build"
+          required: false
+
+  - type: "checkboxes"
+    id: "rules-agreement"
+    attributes:
+      label: "Guidelines Agreement"
+      options:
+        - label: "I have read the rules and agree that i have cross-checked all issues to confirm if a similar report exists."
+          required: true

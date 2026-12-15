@@ -1,0 +1,540 @@
+/* Reworked Main Menu UI Toolkit Stylesheet - 1920x1080 reference layout (All White Text) */
+
+.menu-root {
+    -unity-font-definition: url("project://database/Assets/Font/UIToolkit/RiccioneFontAsset.asset");
+    color: rgb(255, 255, 255);
+    --unity-colors-default-text: rgb(255, 255, 255);
+    --unity-colors-default-text-hover: rgb(255, 255, 255);
+    --unity-colors-label-text: rgb(255, 255, 255);
+    --unity-colors-label-text-focus: rgb(255, 255, 255);
+    --unity-colors-button-text: rgb(255, 255, 255);
+    --unity-colors-input_field-text: rgb(255, 255, 255);
+    --unity-text-color: rgb(255, 255, 255);
+}
+
+.menu-root Label,
+.menu-root Button,
+.menu-root .unity-text-element,
+.menu-root .unity-label,
+.menu-root .unity-button,
+.menu-root .unity-button:hover,
+.menu-root .unity-button:focus,
+.menu-root .unity-button:active,
+.menu-root .unity-toggle__label,
+.menu-root .unity-toggle__text,
+.menu-root .unity-base-field__label,
+.menu-root .unity-text-field__label,
+.menu-root .unity-text-element--inner-input-field-component,
+.menu-root .unity-text-element--inner-input-field-component:focus,
+.menu-root .unity-toggle:hover > .unity-toggle__label,
+.menu-root .unity-toggle:focus > .unity-toggle__label,
+.menu-root .unity-toggle:hover .unity-toggle__text,
+.menu-root .unity-toggle:focus .unity-toggle__text,
+.menu-root .unity-base-field:hover > .unity-base-field__label,
+.menu-root .unity-base-field:focus > .unity-base-field__label {
+    color: rgb(255, 255, 255);
+}
+
+.menu-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.menu-backdrop {
+    background-color: rgba(0, 0, 0, 0.52);
+}
+
+/* Logo */
+.logo-container {
+    position: absolute;
+    left: 50%;
+    top: 52px;
+    width: 920px;
+    height: 540px;
+    margin-left: -460px;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-tree {
+    position: absolute;
+    width: 390px;
+    height: 560px;
+    background-image: url("project://database/Assets/Sprite/Trean2.asset");
+    -unity-background-image-tint-color: rgb(255, 0, 0);
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.logo-title {
+    position: absolute;
+    width: 820px;
+    height: 360px;
+    background-image: url("project://database/Assets/Sprite/GrannyLogo.asset");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.logo-evolved {
+    position: absolute;
+    bottom: 24px;
+    font-size: 68px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}
+
+/* FirstPart */
+.play-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    width: 195px;
+    height: 98px;
+    margin-left: -290px;
+    background-image: url("project://database/Assets/Sprite/PlayButton4.asset");
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    transition-duration: 0.12s;
+    transition-property: scale;
+}
+
+.play-btn:hover { scale: 1.07 1.07; }
+.play-btn:active { scale: 0.97 0.97; }
+
+.quit-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    width: 195px;
+    height: 98px;
+    margin-left: 95px;
+    background-image: url("project://database/Assets/Sprite/QuitButton3.asset");
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    transition-duration: 0.12s;
+    transition-property: scale;
+}
+
+.quit-btn:hover { scale: 1.07 1.07; }
+.quit-btn:active { scale: 0.97 0.97; }
+
+.shop-btn {
+    position: absolute;
+    left: 60px;
+    bottom: 230px;
+    width: 240px;
+    height: 76px;
+    font-size: 36px;
+}
+
+.achievements-btn {
+    position: absolute;
+    left: 60px;
+    bottom: 58px;
+    width: 360px;
+    height: 76px;
+    font-size: 34px;
+}
+
+.version-label {
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    font-size: 26px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+}
+
+.gj-avatar-btn {
+    position: absolute;
+    right: 34px;
+    bottom: 28px;
+    width: 112px;
+    height: 112px;
+    background-image: url("project://database/Assets/Sprite/GJAPIDefaultAvatar.asset");
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    transition-duration: 0.12s;
+    transition-property: scale;
+}
+
+.gj-avatar-btn:hover { scale: 1.06 1.06; }
+
+.gj-name-label {
+    position: absolute;
+    right: 34px;
+    bottom: 146px;
+    font-size: 28px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-right;
+}
+
+/* SecondPart - Options */
+.header-title {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+    font-size: 62px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}
+
+.section-header-general {
+    position: absolute;
+    left: 88px;
+    top: 110px;
+    font-size: 52px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+}
+
+.section-header-unlockables {
+    position: absolute;
+    left: 88px;
+    top: 525px;
+    font-size: 46px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+}
+
+.unlockables-info {
+    position: absolute;
+    left: 365px;
+    top: 526px;
+    width: 355px;
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.nothing-unlocked-label {
+    position: absolute;
+    left: 88px;
+    top: 670px;
+    width: 580px;
+    font-size: 26px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.warn-icon {
+    font-size: 22px;
+    color: rgb(255, 255, 255);
+    margin-left: 6px;
+    margin-bottom: 6px;
+}
+
+.divider-vertical {
+    position: absolute;
+    left: 745px;
+    top: 120px;
+    width: 4px;
+    height: 820px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.divider-horizontal-left {
+    position: absolute;
+    left: 72px;
+    top: 495px;
+    width: 648px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.divider-horizontal {
+    position: absolute;
+    left: 160px;
+    right: 160px;
+    top: 660px;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+.visuals-btn {
+    position: absolute;
+    left: 820px;
+    top: 470px;
+    width: 260px;
+    height: 76px;
+    font-size: 36px;
+}
+
+.continue-btn {
+    position: absolute;
+    right: 78px;
+    bottom: 52px;
+    width: 235px;
+    height: 92px;
+    background-image: url("project://database/Assets/Sprite/OKbutton 1.asset");
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    transition-duration: 0.1s;
+    transition-property: scale;
+}
+
+.continue-btn:hover { scale: 1.06 1.06; }
+.continue-btn:active { scale: 0.97 0.97; }
+
+.difficulty-box {
+    position: absolute;
+    right: 80px;
+    top: 235px;
+    width: 495px;
+    height: 280px;
+    background-image: url("project://database/Assets/Sprite/UIDifficultyBox.asset");
+    -unity-background-scale-mode: stretch-to-fill;
+    padding: 36px 40px;
+}
+
+.diff-box-title {
+    font-size: 28px;
+    color: rgb(255, 255, 255);
+    margin-bottom: 14px;
+    -unity-text-align: upper-left;
+}
+
+.diff-box-desc {
+    font-size: 22px;
+    color: rgb(255, 255, 255);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+.slider-block {
+    position: absolute;
+    align-items: center;
+}
+
+.slider-caption {
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    margin-bottom: 10px;
+    -unity-text-align: middle-center;
+}
+
+.hover-tooltip-box {
+    position: absolute;
+    left: 50%;
+    bottom: 42px;
+    width: 960px;
+    margin-left: -480px;
+    font-size: 24px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    background-color: rgba(0, 0, 0, 0.78);
+    border-color: rgba(255, 255, 255, 0.35);
+    border-width: 1px;
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+.seed-box {
+    position: absolute;
+    right: 95px;
+    top: 560px;
+    width: 460px;
+    align-items: center;
+}
+
+.seed-input {
+    width: 300px;
+    height: 46px;
+    font-size: 24px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.seed-input .unity-text-field__input,
+.seed-input:hover .unity-text-field__input,
+.seed-input:focus .unity-text-field__input {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: rgb(255, 255, 255);
+    border-color: rgba(255, 255, 255, 0.65);
+    border-width: 1px;
+    border-radius: 4px;
+    -unity-text-align: middle-center;
+}
+
+.seed-input .unity-text-element--inner-input-field-component,
+.seed-input:hover .unity-text-element--inner-input-field-component,
+.seed-input:focus .unity-text-element--inner-input-field-component {
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(255, 255, 255);
+    border-width: 0;
+    -unity-text-align: middle-center;
+}
+
+.seed-input .unity-text-field__label,
+.seed-input .unity-base-field__label {
+    color: rgb(255, 255, 255);
+    min-width: 130px;
+}
+
+/* Shop & Achievements */
+.arrow-btn,
+.arrow-btn:hover,
+.arrow-btn:focus,
+.arrow-btn:active {
+    width: 82px;
+    height: 82px;
+    background-color: rgba(15, 15, 15, 0.82);
+    color: rgb(255, 255, 255);
+    border-color: rgb(255, 255, 255);
+    border-width: 2px;
+    border-radius: 6px;
+    font-size: 52px;
+    -unity-text-align: middle-center;
+    transition-duration: 0.1s;
+    transition-property: scale, background-color;
+}
+
+.arrow-btn:hover {
+    scale: 1.07 1.07;
+    background-color: rgba(45, 45, 45, 0.92);
+}
+
+.shop-grid {
+    position: absolute;
+    left: 190px;
+    right: 190px;
+    top: 230px;
+    height: 560px;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.shop-card {
+    width: 340px;
+    height: 470px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.shop-card-art {
+    width: 300px;
+    height: 300px;
+    -unity-background-scale-mode: scale-to-fit;
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-card-frame {
+    width: 300px;
+    height: 300px;
+    background-image: url("project://database/Assets/Sprite/Shop_Item.asset");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.shop-purchased-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.83);
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-purchased-text {
+    color: rgb(255, 255, 255);
+    font-size: 46px;
+    -unity-text-align: middle-center;
+}
+
+.ach-grid {
+    position: absolute;
+    left: 160px;
+    right: 160px;
+    top: 165px;
+    bottom: 140px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: flex-start;
+}
+
+.ach-card {
+    width: 500px;
+    height: 175px;
+    flex-direction: row;
+    align-items: center;
+    margin: 8px 14px;
+}
+
+.ach-icon {
+    width: 132px;
+    height: 132px;
+    margin-right: 18px;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(255, 0, 0);
+}
+
+.ach-icon-unlocked {
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+/* GameJolt Modal */
+.gj-modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.72);
+    align-items: center;
+    justify-content: center;
+}
+
+.gj-modal-card {
+    width: 560px;
+    background-color: rgb(24, 24, 24);
+    border-color: rgba(255, 255, 255, 0.35);
+    border-width: 1px;
+    padding: 28px;
+    border-radius: 8px;
+    align-items: stretch;
+}
+
+.gj-inline-toggle .unity-toggle__label,
+.gj-inline-toggle .unity-base-field__label {
+    color: rgb(255, 255, 255);
+    font-size: 22px;
+}
+
+.gj-inline-toggle > .unity-toggle__input {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 24px;
+    justify-content: center;
+    align-items: center;
+}
+
+.gj-inline-toggle .unity-toggle__checkmark {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    flex-shrink: 0;
+    background-color: rgb(255, 255, 255);
+    -unity-background-image-tint-color: rgb(0, 0, 0);
+}
+
+.black-fade-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(0, 0, 0);
+}

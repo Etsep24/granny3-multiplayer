@@ -1,0 +1,292 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/Resources/UI/Styles/Common.uss?fileID=7433441132597879392&amp;guid=351538eacd6684c4e947e016191b4562&amp;type=3#Common"/>
+    <Style src="project://database/Assets/Resources/UI/Styles/Menu.uss?fileID=7433441132597879392&amp;guid=91fc7acfae8349146be564fc8f4dde91&amp;type=3#Menu"/>
+    <ui:VisualElement name="MenuRoot" class="root-fullscreen menu-root">
+        <ui:VisualElement name="GrannyLogoChapterThree" picking-mode="Ignore" class="logo-container">
+            <ui:VisualElement name="GrannyTree" picking-mode="Ignore" class="logo-tree"/>
+            <ui:VisualElement name="GrannyText" picking-mode="Ignore" class="logo-title"/>
+            <ui:Label name="EvolvedText" text="OSP" picking-mode="Ignore" class="osp-label logo-evolved"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="FirstPart" picking-mode="Ignore" class="menu-layer">
+            <ui:Label name="VersionNumber" text="V1.2.5" picking-mode="Ignore" class="osp-label version-label"/>
+            <ui:Button name="PlayB" class="play-btn"/>
+            <ui:Button name="QuitB" class="quit-btn"/>
+            <ui:Button name="ShopB" text="SHOP" class="osp-outline-btn shop-btn"/>
+            <ui:Button name="Pro" text="ACHIEVEMENTS" class="osp-outline-btn achievements-btn"/>
+            <ui:Label name="GameJoltName" text="Guest" picking-mode="Ignore" class="osp-label gj-name-label"/>
+            <ui:Button name="GameJolt" class="gj-avatar-btn"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="SecondPart" class="menu-layer menu-backdrop hidden">
+            <ui:Label name="OptionsT" text="OPTIONS" picking-mode="Ignore" class="osp-label header-title"/>
+            <ui:Label name="GeneralT" text="General" picking-mode="Ignore" class="osp-label section-header-general"/>
+            <ui:Toggle name="Option_Slendrina" label="Slendrina" value="true" class="osp-toggle" style="position: absolute; left: 100px; top: 225px;"/>
+            <ui:Toggle name="Option_Granny" label="Granny" value="true" class="osp-toggle" style="position: absolute; left: 280px; top: 225px;"/>
+            <ui:Toggle name="Option_Grandpa" label="Grandpa" value="true" class="osp-toggle" style="position: absolute; left: 465px; top: 225px;"/>
+            <ui:Toggle name="Option_Music" label="Music" value="true" class="osp-toggle" style="position: absolute; left: 100px; top: 350px;"/>
+            <ui:Toggle name="Option_SmoothM" label="Smooth movement" value="true" class="osp-toggle" style="position: absolute; left: 420px; top: 350px;"/>
+            <ui:Label name="UnlockedT" text="Unlockables" picking-mode="Ignore" class="osp-label section-header-unlockables"/>
+            <ui:Label name="InfoT" text="A list of &quot;purchased&quot; options through the ingame shop in the main menu." picking-mode="Ignore" class="osp-label unlockables-info"/>
+            <ui:Label name="NothingUnlockedText" text="In order to unlock anything, make sure you have enough coins you&apos;ve earned from escaping in the game and then navigate the Shop (ESC to go back)" picking-mode="Ignore" class="osp-label nothing-unlocked-label hidden"/>
+            <ui:Toggle name="Option_NM" label="Nightmare" value="false" class="osp-toggle" style="position: absolute; left: 92px; top: 635px;"/>
+            <ui:VisualElement name="Wrap_GrannyWP" style="position: absolute; left: 255px; top: 635px; flex-direction: row; align-items: flex-end;">
+                <ui:Toggle name="Option_GrannyWP" label="Granny with Slingshot" value="false" class="osp-toggle"/>
+                <ui:Label name="WarnGrannyWP" text="(?)" class="osp-label warn-icon"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="Wrap_Extras" style="position: absolute; left: 555px; top: 635px; flex-direction: row; align-items: flex-end;">
+                <ui:Toggle name="Option_Extras" label="Extras" value="false" class="osp-toggle"/>
+                <ui:Label name="WarnExtras" text="(?)" class="osp-label warn-icon"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="VersionSliderContainer" class="slider-block" style="left: 92px; top: 795px;">
+                <ui:Label name="Ver_Text" text="Game Version (1.2)" picking-mode="Ignore" class="osp-label slider-caption"/>
+                <ui:Slider name="VersionSlider" low-value="0" high-value="2" value="2" class="osp-slider"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="Wrap_Seed" style="position: absolute; left: 455px; top: 785px; flex-direction: row; align-items: flex-end;">
+                <ui:Toggle name="Option_VarietyItems" label="Seed Spawn System" value="false" class="osp-toggle"/>
+                <ui:Label name="WarnSeed" text="(?)" class="osp-label warn-icon"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="Line1" picking-mode="Ignore" class="divider-vertical"/>
+            <ui:VisualElement name="Line2" picking-mode="Ignore" class="divider-horizontal-left"/>
+            <ui:VisualElement class="slider-block" style="left: 790px; top: 195px;">
+                <ui:Label text="Audio volume" picking-mode="Ignore" class="osp-label slider-caption"/>
+                <ui:Slider name="VolumeSlider" low-value="0" high-value="1" value="0.8" class="osp-slider"/>
+            </ui:VisualElement>
+            <ui:Button name="Visuals" text="VISUALS" class="osp-outline-btn visuals-btn"/>
+            <ui:VisualElement class="slider-block" style="right: 120px; top: 125px;">
+                <ui:Label name="Diff_Text" text="Difficulty - Easy" picking-mode="Ignore" class="osp-label slider-caption"/>
+                <ui:Slider name="DiffSlider" low-value="0" high-value="3" value="1" class="osp-slider" style="width: 390px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="DifficultiesBox" picking-mode="Ignore" class="difficulty-box">
+                <ui:Label name="DiffBoxTitle" text="Difficulty: Normal" picking-mode="Ignore" class="osp-label diff-box-title"/>
+                <ui:Label name="DiffBoxDesc" text="* Enemies move at normal speed" picking-mode="Ignore" class="osp-label diff-box-desc"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="PresetSliderContainer" class="slider-block" style="right: 125px; top: 590px;">
+                <ui:Label name="Preset_Text" text="Item Preset Chooser (In order)" picking-mode="Ignore" class="osp-label slider-caption"/>
+                <ui:Slider name="PresetSlider" low-value="0" high-value="7" value="0" class="osp-slider" style="width: 370px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="SeedSystemStuff" class="seed-box hidden">
+                <ui:Label text="Current Seed" picking-mode="Ignore" class="osp-label" style="font-size: 36px;"/>
+                <ui:TextField name="TypeSeed" value="0" class="seed-input"/>
+                <ui:Label name="SaveEnterSeed" text="*ENTER to Save*" picking-mode="Ignore" class="osp-label hidden" style="font-size: 18px; margin-bottom: 6px;"/>
+                <ui:Toggle name="Option_RandomSeed" label="Random" value="true" class="osp-toggle"/>
+            </ui:VisualElement>
+            <ui:Label name="OptionsTooltip" text="" picking-mode="Ignore" class="osp-label hover-tooltip-box hidden"/>
+            <ui:Button name="OptionsBackB" text="BACK" class="osp-outline-btn" style="position: absolute; left: 78px; bottom: 52px; width: 220px; height: 74px; font-size: 34px;"/>
+            <ui:Button name="ContinueB" class="continue-btn"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="PartVisuals" class="menu-layer menu-backdrop hidden">
+            <ui:Label name="VisualsT" text="VISUALS" picking-mode="Ignore" class="osp-label header-title"/>
+            <ui:Button name="VisualsBackB" text="BACK" class="osp-outline-btn" style="position: absolute; left: 56px; top: 36px; width: 240px; height: 74px; font-size: 34px;"/>
+            <ui:VisualElement class="slider-block" style="left: 175px; top: 185px;">
+                <ui:Label name="Outline_Text" text="Outlines (off)" picking-mode="Ignore" class="osp-label slider-caption"/>
+                <ui:Slider name="OutlinesS" low-value="0" high-value="10" value="0" class="osp-slider"/>
+                <ui:VisualElement name="OutlinePreview" picking-mode="Ignore" style="width: 118px; height: 118px; margin-top: 12px; -unity-background-scale-mode: scale-to-fit;"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="slider-block" style="left: 780px; top: 185px;">
+                <ui:Label name="FOV_Text" text="Field of view (65)" picking-mode="Ignore" class="osp-label slider-caption"/>
+                <ui:Slider name="FOVSlider" low-value="0" high-value="7" value="1" class="osp-slider"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="slider-block" style="right: 175px; top: 185px;">
+                <ui:Label name="Quality_Text" text="Texture quality (high)" picking-mode="Ignore" class="osp-label slider-caption"/>
+                <ui:Slider name="QualitySlider" low-value="0" high-value="3" value="2" class="osp-slider"/>
+            </ui:VisualElement>
+            <ui:Toggle name="Option_Vsync" label="V-Sync" value="true" class="osp-toggle" style="position: absolute; left: 690px; top: 445px;"/>
+            <ui:Toggle name="Option_Limping" label="Limping" value="true" class="osp-toggle" style="position: absolute; left: 1000px; top: 445px;"/>
+            <ui:Toggle name="Option_RealtimeLights" label="Real-time Lights" value="true" class="osp-toggle" style="position: absolute; left: 1320px; top: 445px;"/>
+            <ui:VisualElement picking-mode="Ignore" class="divider-horizontal"/>
+            <ui:Label text="Image Effects" picking-mode="Ignore" class="osp-label" style="position: absolute; top: 675px; left: 0; right: 0; font-size: 50px;"/>
+            <ui:Toggle name="Option_ImageEffects" label="Image effects" value="true" class="osp-toggle" style="position: absolute; left: 60px; top: 800px;"/>
+            <ui:Toggle name="Option_ColorGrading" label="Color Grading" value="true" class="osp-toggle" style="position: absolute; left: 265px; top: 800px;"/>
+            <ui:Toggle name="Option_MotionBlur" label="Motion Blur" value="false" class="osp-toggle" style="position: absolute; left: 505px; top: 800px;"/>
+            <ui:Toggle name="Option_DOF" label="Depth Of Field" value="false" class="osp-toggle" style="position: absolute; left: 735px; top: 800px;"/>
+            <ui:Toggle name="Option_ChaseEffect" label="Chase Effect" value="true" class="osp-toggle" style="position: absolute; left: 970px; top: 800px;"/>
+            <ui:Toggle name="Option_AmbientOcc" label="Ambient Occlusion" value="true" class="osp-toggle" style="position: absolute; left: 1185px; top: 800px;"/>
+            <ui:Toggle name="Option_Bloom" label="Bloom" value="false" class="osp-toggle" style="position: absolute; left: 1445px; top: 800px;"/>
+            <ui:VisualElement style="position: absolute; left: 1615px; top: 800px; flex-direction: row; align-items: flex-end;">
+                <ui:Toggle name="Option_Occlu" label="Occlusion Culling" value="true" class="osp-toggle"/>
+                <ui:Label name="WarnOcclu" text="(?)" class="osp-label warn-icon"/>
+            </ui:VisualElement>
+            <ui:Label name="VisualsTooltip" text="" picking-mode="Ignore" class="osp-label hover-tooltip-box hidden"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="LoadItUpPart" class="menu-layer menu-backdrop hidden">
+            <ui:Label text="* GAME TIPS" picking-mode="Ignore" class="osp-label" style="position: absolute; left: 90px; top: 85px; font-size: 72px; -unity-text-align: upper-left;"/>
+            <ui:Label text="- Be quiet. Granny hears everything.&#10;- Grandpa doesn&apos;t hear very well, but he has a shotgun.&#10;- Hold (F) to free yourself from beartraps.&#10;- Utilize hiding spots, such as hiding under beds, tables, holes and other spots in the house.&#10;- To earn ingame coins, you must escape from the game. Harder difficulties give you more.&#10;- To have an ingame timer, make sure to press &quot;L&quot;." picking-mode="Ignore" class="osp-label" style="position: absolute; left: 90px; top: 205px; width: 1200px; font-size: 30px; -unity-text-align: upper-left; white-space: normal;"/>
+            <ui:VisualElement picking-mode="Ignore" style="position: absolute; left: 90px; right: 90px; bottom: 415px; height: 4px; background-color: rgba(255, 255, 255, 0.8);"/>
+            <ui:Label text="* Get out of there! You only have five days.&#10;Everything you need is there... And be quiet. Granny hears everything and she&apos;s crazy!&#10;&#10;Good luck..." picking-mode="Ignore" class="osp-label" style="position: absolute; right: 90px; bottom: 200px; width: 760px; font-size: 36px; -unity-text-align: upper-left; white-space: normal;"/>
+            <ui:Button name="TipsBackB" text="BACK" class="osp-outline-btn" style="position: absolute; right: 90px; bottom: 52px; width: 220px; height: 74px; font-size: 34px;"/>
+            <ui:Button name="TipsContinueB" class="continue-btn" style="left: 90px; right: auto;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="ThirdPart" class="menu-layer hidden" style="background-color: rgb(0, 0, 0);">
+            <ui:Label name="LoadingT" text="Loading" class="osp-label" style="position: absolute; right: 72px; bottom: 52px; font-size: 40px; -unity-text-align: middle-right;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Shop" class="menu-layer menu-backdrop hidden">
+            <ui:Label text="SHOP" class="osp-label" style="position: absolute; left: 90px; top: 50px; font-size: 56px; -unity-text-align: middle-left;"/>
+            <ui:VisualElement style="position: absolute; left: 320px; top: 44px; flex-direction: row; align-items: center;">
+                <ui:VisualElement style="width: 78px; height: 78px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                <ui:Label name="CountCoins" text="0" class="osp-label" style="font-size: 52px; margin-left: 12px;"/>
+            </ui:VisualElement>
+            <ui:Label text="How to earn coins: Escape the game!&#10;The higher the difficulty, the more you earn." class="osp-label" style="position: absolute; right: 90px; top: 52px; font-size: 26px; -unity-text-align: upper-right;"/>
+            <ui:VisualElement name="ShopList1" class="shop-grid">
+                <ui:VisualElement name="CardGrannyWP" class="shop-card">
+                    <ui:VisualElement class="shop-card-art" style="background-image: url(&quot;project://database/Assets/Sprite/ShopProduct_GrannyWP.asset?fileID=21300000&amp;guid=599fed6766be07e49a689bc237f2817a&amp;type=2#ShopProduct_GrannyWP&quot;);">
+                        <ui:VisualElement class="shop-card-frame"/>
+                        <ui:VisualElement name="CoverGrannyWP" class="shop-purchased-overlay hidden">
+                            <ui:Label text="PURCHASED!" class="osp-label shop-purchased-text"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="* Granny&apos;s Slingshot Option *" class="osp-label" style="font-size: 22px; margin-top: 10px;"/>
+                    <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 8px;">
+                        <ui:Label text="6" class="osp-label" style="font-size: 28px; margin-right: 6px;"/>
+                        <ui:VisualElement style="width: 34px; height: 34px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                    </ui:VisualElement>
+                    <ui:Button name="BuyGRWP" text="BUY" class="osp-outline-btn" style="width: 170px; height: 58px; font-size: 28px; margin-top: 10px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="CardExtras" class="shop-card">
+                    <ui:VisualElement class="shop-card-art" style="background-image: url(&quot;project://database/Assets/Sprite/ShopProduct_Extras.asset?fileID=21300000&amp;guid=98c8c349d48b8404781ff4a1a2e4c7ad&amp;type=2#ShopProduct_Extras&quot;);">
+                        <ui:VisualElement class="shop-card-frame"/>
+                        <ui:VisualElement name="CoverExtras" class="shop-purchased-overlay hidden">
+                            <ui:Label text="PURCHASED!" class="osp-label shop-purchased-text"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="* Extras Option *" class="osp-label" style="font-size: 22px; margin-top: 10px;"/>
+                    <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 8px;">
+                        <ui:Label text="10" class="osp-label" style="font-size: 28px; margin-right: 6px;"/>
+                        <ui:VisualElement style="width: 34px; height: 34px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                    </ui:VisualElement>
+                    <ui:Button name="BuyEX" text="BUY" class="osp-outline-btn" style="width: 170px; height: 58px; font-size: 28px; margin-top: 10px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="CardSeed" class="shop-card">
+                    <ui:VisualElement class="shop-card-art" style="background-image: url(&quot;project://database/Assets/Sprite/ShopProduct_CIS.asset?fileID=21300000&amp;guid=62aaa5b476eef034f895d30a9a26f2f7&amp;type=2#ShopProduct_CIS&quot;);">
+                        <ui:VisualElement class="shop-card-frame"/>
+                        <ui:VisualElement name="CoverSeed" class="shop-purchased-overlay hidden">
+                            <ui:Label text="PURCHASED!" class="osp-label shop-purchased-text"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="* Seed Spawn System Option *" class="osp-label" style="font-size: 22px; margin-top: 10px;"/>
+                    <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 8px;">
+                        <ui:Label text="12" class="osp-label" style="font-size: 28px; margin-right: 6px;"/>
+                        <ui:VisualElement style="width: 34px; height: 34px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                    </ui:VisualElement>
+                    <ui:Button name="BuySEED" text="BUY" class="osp-outline-btn" style="width: 170px; height: 58px; font-size: 28px; margin-top: 10px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="ShopList2" class="shop-grid hidden">
+                <ui:VisualElement name="CardNM" class="shop-card">
+                    <ui:VisualElement class="shop-card-art" style="background-image: url(&quot;project://database/Assets/Sprite/ShopProduct_NM.asset?fileID=21300000&amp;guid=e04ecbd78c2c62e48babe2adebf6410c&amp;type=2#ShopProduct_NM&quot;);">
+                        <ui:VisualElement class="shop-card-frame"/>
+                        <ui:VisualElement name="CoverNM" class="shop-purchased-overlay hidden">
+                            <ui:Label text="PURCHASED!" class="osp-label shop-purchased-text"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="* Nightmare Option *" class="osp-label" style="font-size: 22px; margin-top: 10px;"/>
+                    <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 8px;">
+                        <ui:Label text="3" class="osp-label" style="font-size: 28px; margin-right: 6px;"/>
+                        <ui:VisualElement style="width: 34px; height: 34px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                    </ui:VisualElement>
+                    <ui:Button name="BuyNM" text="BUY" class="osp-outline-btn" style="width: 170px; height: 58px; font-size: 28px; margin-top: 10px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="CardIMP" class="shop-card">
+                    <ui:VisualElement class="shop-card-art" style="background-image: url(&quot;project://database/Assets/Sprite/ShopProduct_IMPOSSIBLE.asset?fileID=21300000&amp;guid=a6c5b92e70e837947a93403f38f29222&amp;type=2#ShopProduct_IMPOSSIBLE&quot;);">
+                        <ui:VisualElement class="shop-card-frame"/>
+                        <ui:VisualElement name="CoverIMP" class="shop-purchased-overlay hidden">
+                            <ui:Label text="PURCHASED!" class="osp-label shop-purchased-text"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="* Impossible Option *" class="osp-label" style="font-size: 22px; margin-top: 10px;"/>
+                    <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 8px;">
+                        <ui:Label text="7" class="osp-label" style="font-size: 28px; margin-right: 6px;"/>
+                        <ui:VisualElement style="width: 34px; height: 34px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                    </ui:VisualElement>
+                    <ui:Button name="BuyIMP" text="BUY" class="osp-outline-btn" style="width: 170px; height: 58px; font-size: 28px; margin-top: 10px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="CardVer" class="shop-card">
+                    <ui:VisualElement class="shop-card-art" style="background-image: url(&quot;project://database/Assets/Sprite/ShopProduct_VersionControl.asset?fileID=21300000&amp;guid=ee143b1c85ed1654da3fe32ba3eef6b0&amp;type=2#ShopProduct_VersionControl&quot;);">
+                        <ui:VisualElement class="shop-card-frame"/>
+                        <ui:VisualElement name="CoverVer" class="shop-purchased-overlay hidden">
+                            <ui:Label text="PURCHASED!" class="osp-label shop-purchased-text"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="* Version Control Option *" class="osp-label" style="font-size: 22px; margin-top: 10px;"/>
+                    <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 8px;">
+                        <ui:Label text="8" class="osp-label" style="font-size: 28px; margin-right: 6px;"/>
+                        <ui:VisualElement style="width: 34px; height: 34px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                    </ui:VisualElement>
+                    <ui:Button name="BuyVER" text="BUY" class="osp-outline-btn" style="width: 170px; height: 58px; font-size: 28px; margin-top: 10px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="ShopArrowBack" text="&lt;" class="arrow-btn hidden" style="position: absolute; left: 56px; top: 470px;"/>
+            <ui:Button name="ShopArrowNext" text="&gt;" class="arrow-btn" style="position: absolute; right: 56px; top: 470px;"/>
+            <ui:Label name="ListCounterShop" text="1 / 2" picking-mode="Ignore" class="osp-label" style="position: absolute; bottom: 80px; left: 0; right: 0; font-size: 64px;"/>
+            <ui:Label name="NotEnoughCoinsWarning" text="NOT ENOUGH COINS!" picking-mode="Ignore" class="osp-label hidden" style="position: absolute; right: 90px; bottom: 96px; font-size: 38px;"/>
+            <ui:Button name="ShopBackB" text="BACK" class="osp-outline-btn" style="position: absolute; left: 90px; bottom: 72px; width: 240px; height: 74px; font-size: 36px;"/>
+            <ui:Button name="ButtonToyCapsule" class="osp-text-btn" style="position: absolute; left: 390px; bottom: 62px; width: 155px; height: 135px; background-image: url(&quot;project://database/Assets/Sprite/ToyCapsuleIcon.asset?fileID=21300000&amp;guid=ebc1014a41c166545a30865eb9e76418&amp;type=2#ToyCapsuleIcon&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="ShopItemSkins" class="menu-layer hidden">
+            <ui:VisualElement picking-mode="Ignore" style="position: absolute; right: 90px; top: 50px; flex-direction: row; align-items: center;">
+                <ui:VisualElement picking-mode="Ignore" style="width: 64px; height: 64px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+                <ui:Label name="CapsuleCountCoins" text="0" picking-mode="Ignore" class="osp-label" style="font-size: 46px; margin-left: 10px;"/>
+            </ui:VisualElement>
+            <ui:Label text="Color Rarity :&#10;- Magenta Energy Effect&#10;- Ice Energy Effect&#10;- Lava Energy Effect" picking-mode="Ignore" class="osp-label" style="position: absolute; left: 100px; top: 100px; font-size: 34px; -unity-text-align: upper-left;"/>
+            <ui:Label name="GotNewItemText" text="&gt; Pink Weapon Key &lt;" picking-mode="Ignore" class="osp-label hidden" style="position: absolute; left: 0; right: 0; bottom: 260px; font-size: 42px;"/>
+            <ui:Label name="CapsuleNotEnoughWarning" text="NOT ENOUGH COINS!" picking-mode="Ignore" class="osp-label hidden" style="position: absolute; right: 90px; bottom: 96px; font-size: 38px;"/>
+            <ui:Button name="CapsuleBackB" text="BACK" class="osp-outline-btn" style="position: absolute; left: 80px; bottom: 60px; width: 240px; height: 74px; font-size: 34px;"/>
+            <ui:Button name="InventoryB" text="INVENTORY" class="osp-outline-btn" style="position: absolute; left: 80px; bottom: 160px; width: 260px; height: 74px; font-size: 32px;"/>
+            <ui:Button name="InsertCoinB" class="osp-outline-btn" style="position: absolute; left: 420px; bottom: 72px; width: 320px; height: 84px; flex-direction: row; align-items: center; justify-content: center;">
+                <ui:Label text="Insert Coin  1" picking-mode="Ignore" class="osp-label" style="font-size: 34px; margin-right: 10px;"/>
+                <ui:VisualElement picking-mode="Ignore" style="width: 44px; height: 44px; background-image: url(&quot;project://database/Assets/Sprite/GrannyCoin.asset?fileID=21300000&amp;guid=20f7b022e0f4d3b479b1e693465875a9&amp;type=2#GrannyCoin&quot;); -unity-background-scale-mode: scale-to-fit;"/>
+            </ui:Button>
+        </ui:VisualElement>
+        <ui:VisualElement name="InventorySkins" class="menu-layer menu-backdrop hidden">
+            <ui:Label text="INVENTORY" class="osp-label" style="position: absolute; left: 90px; top: 55px; font-size: 52px; -unity-text-align: middle-left;"/>
+            <ui:VisualElement class="osp-panel-bg" style="position: absolute; left: 110px; top: 210px; width: 520px; height: 560px; -unity-background-image-tint-color: rgba(21, 77, 161, 0.76); padding: 38px;">
+                <ui:Label text="Slingshot Skin" class="osp-label" style="font-size: 42px; margin-bottom: 32px;"/>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <ui:Label text="* Magenta :" class="osp-label" style="font-size: 32px;"/>
+                    <ui:Label name="IndicatorAmountMagenta" text="0/6" class="osp-label" style="font-size: 28px;"/>
+                    <ui:Toggle name="OptionMagenta" value="false" class="osp-toggle"/>
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <ui:Label text="* Icy :" class="osp-label" style="font-size: 32px;"/>
+                    <ui:Label name="IndicatorAmountIcy" text="0/6" class="osp-label" style="font-size: 28px;"/>
+                    <ui:Toggle name="OptionIce" value="false" class="osp-toggle"/>
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                    <ui:Label text="* Lava :" class="osp-label" style="font-size: 32px;"/>
+                    <ui:Label name="IndicatorAmountLava" text="0/6" class="osp-label" style="font-size: 28px;"/>
+                    <ui:Toggle name="OptionLava" value="false" class="osp-toggle"/>
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center;">
+                    <ui:Label text="* Default :" class="osp-label" style="font-size: 32px;"/>
+                    <ui:Toggle name="OptionDefault" value="true" class="osp-toggle"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="InvBackB" text="BACK" class="osp-outline-btn" style="position: absolute; left: 90px; bottom: 56px; width: 240px; height: 74px; font-size: 34px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="ProMenu" class="menu-layer menu-backdrop hidden">
+            <ui:Label text="ACHIEVEMENTS" picking-mode="Ignore" class="osp-label" style="position: absolute; left: 90px; top: 55px; font-size: 50px; -unity-text-align: middle-left;"/>
+            <ui:Label name="RouteAchievementsNotice" text="Note: the &quot;unlock all routes&quot; achievements only work on the latest version from the &quot;game version&quot; slider." picking-mode="Ignore" class="osp-label" style="position: absolute; left: 560px; top: 55px; width: 780px; font-size: 23px;"/>
+            <ui:Label name="ListCounterPro" text="1 / 2" picking-mode="Ignore" class="osp-label" style="position: absolute; right: 90px; top: 44px; font-size: 64px;"/>
+            <ui:VisualElement name="AchievementsContainer" picking-mode="Ignore" class="ach-grid"/>
+            <ui:Button name="ProArrowBack" text="&lt;" class="arrow-btn hidden" style="position: absolute; left: 48px; top: 470px;"/>
+            <ui:Button name="ProArrowNext" text="&gt;" class="arrow-btn" style="position: absolute; right: 48px; top: 470px;"/>
+            <ui:Button name="ProBackB" text="BACK" class="osp-outline-btn" style="position: absolute; left: 90px; bottom: 52px; width: 240px; height: 74px; font-size: 34px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="GameJoltModal" class="menu-layer gj-modal-backdrop hidden">
+            <ui:VisualElement class="gj-modal-card">
+                <ui:VisualElement style="height: 60px; background-image: url(&quot;project://database/Assets/Sprite/GJAPILogo.asset?fileID=21300000&amp;guid=81d1b092e813e8348a5196766dcfcac4&amp;type=2#GJAPILogo&quot;); -unity-background-scale-mode: scale-to-fit; margin-bottom: 18px;"/>
+                <ui:TextField name="GJUsernameField" label="Username" class="seed-input" style="width: 100%;"/>
+                <ui:TextField name="GJTokenField" label="Token" password="true" class="seed-input" style="width: 100%;"/>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; margin: 10px 0;">
+                    <ui:Toggle name="GJRememberToggle" label="Remember Me" value="true" class="gj-inline-toggle"/>
+                    <ui:Toggle name="GJShowTokenToggle" label="Show Token" value="false" class="gj-inline-toggle"/>
+                </ui:VisualElement>
+                <ui:Label name="GJErrorText" text="" class="osp-label hidden" style="font-size: 20px; margin-bottom: 10px;"/>
+                <ui:VisualElement style="flex-direction: row; justify-content: space-between; margin-top: 10px;">
+                    <ui:Button name="GJSignInBtn" text="SIGN IN" class="osp-outline-btn" style="width: 210px; height: 52px; font-size: 24px;"/>
+                    <ui:Button name="GJCreateAccountBtn" text="Create Account" class="osp-text-btn" style="width: 180px; height: 52px; font-size: 20px;"/>
+                    <ui:Button name="GJCancelBtn" text="Cancel" class="osp-text-btn" style="width: 110px; height: 52px; font-size: 24px;"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="BlackFade" picking-mode="Ignore" enabled="true" class="black-fade-overlay" style="align-items: auto; justify-content: flex-start; align-self: flex-end;"/>
+    </ui:VisualElement>
+</ui:UXML>

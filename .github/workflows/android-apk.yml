@@ -1,0 +1,51 @@
+name: Build Android APK (Granny 3 Multiplayer)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-android:
+    name: Build Android APK (IL2CPP ARM64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build Android APK
+        id: build
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: 6000.3.30f1
+          targetPlatform: Android
+          buildName: GrannyMultiplayer
+          androidExportType: androidPackage
+          buildMethod: Granny3.Multiplayer.Editor.AndroidBuildPipeline.BuildAndroidAPK
+
+      - name: Upload GrannyMultiplayer.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GrannyMultiplayer-APK
+          path: |
+            build/Android/*.apk
+            Builds/GrannyMultiplayer.apk
+            **/GrannyMultiplayer.apk
+          if-no-files-found: error
+          retention-days: 30

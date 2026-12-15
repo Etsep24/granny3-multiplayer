@@ -1,0 +1,56 @@
+name: "💡 Suggestions"
+description: "Thanks for submitting an idea, this helps us to add new features to our Games!"
+title: "[Suggestion]: "
+labels:
+  - "enhancement"
+
+body:
+  - type: "dropdown"
+    id: "game-selection"
+    attributes:
+      label: "Game:"
+      options:
+        - "Granny 3 OSP"
+    validations:
+      required: true
+
+  - type: "dropdown"
+    id: "implementation-type"
+    attributes:
+      label: "Implementation Type:"
+      options:
+        - "Environment"
+        - "Mesh"
+        - "Animations"
+        - "VFX"
+        - "SFX"
+        - "Graphical"
+        - "Input"
+        - "Expansion"
+        - "Custom"
+    validations:
+      required: true
+
+  - type: "textarea"
+    id: "suggestion-description"
+    attributes:
+      label: "Description:"
+      placeholder: "Describe your feature idea or suggestion in detail..."
+    validations:
+      required: true
+
+  - type: "textarea"
+    id: "recommendations-notes"
+    attributes:
+      label: "Additional Notes:"
+      placeholder: "Share any reference links, mockups, or extra details here (optional)..."
+    validations:
+      required: false
+
+  - type: "checkboxes"
+    id: "rules-agreement"
+    attributes:
+      label: "Guidelines Agreement"
+      options:
+        - label: "I have read the rules and agree that i have cross-checked all issues to confirm if a similar report exists."
+          required: true
