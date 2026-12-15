@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
+using Granny3.Multiplayer;
 
 public static class NetworkRuntimeSetup
 {
