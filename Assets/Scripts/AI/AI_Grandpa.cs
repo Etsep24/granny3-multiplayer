@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using com.ootii.Actors.BoneControllers;
 
 public class AI_Grandpa : MonoBehaviour
 {
@@ -41,7 +40,7 @@ public class AI_Grandpa : MonoBehaviour
     public List<Transform> Waypoints = new List<Transform>();
     public int WaypointNumb;
     public Transform Player;
-    public BoneController BC;
+    public Behaviour BC;
     public Transform PlayerHead;
     public PlayerStatus PlayerStatus;
     public WindowJumping WJ;
